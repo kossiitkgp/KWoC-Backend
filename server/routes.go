@@ -73,7 +73,7 @@ func getRoutes(app *middleware.App) []Route {
 			"POST",
 			"/student/form/",
 			middleware.WithLogin(middleware.WrapApp(app, controllers.RegisterStudent)),
-			os.Getenv("REGISTRATIONS_OPEN") == "true",
+			os.Getenv("REGISTRATIONS_OPEN") != "true",
 		},
 		{
 			"Update Student Details",
@@ -87,7 +87,7 @@ func getRoutes(app *middleware.App) []Route {
 			"POST",
 			"/student/bloglink/",
 			middleware.WithLogin(middleware.WrapApp(app, controllers.StudentBlogLink)),
-			os.Getenv("REPORT_SUBMISSION_OPEN") == "true",
+			os.Getenv("REPORT_SUBMISSION_OPEN") != "true",
 		},
 		{
 			"Student Dashboard",
@@ -101,7 +101,7 @@ func getRoutes(app *middleware.App) []Route {
 			"POST",
 			"/mentor/form/",
 			middleware.WithLogin(middleware.WrapApp(app, controllers.RegisterMentor)),
-			os.Getenv("REGISTRATIONS_OPEN") == "true",
+			os.Getenv("REGISTRATIONS_OPEN") != "true",
 		},
 		{
 			"Update Mentor Details",
@@ -136,7 +136,7 @@ func getRoutes(app *middleware.App) []Route {
 			"POST",
 			"/project/",
 			middleware.WithLogin(middleware.WrapApp(app, controllers.RegisterProject)),
-			os.Getenv("REGISTRATIONS_OPEN") == "true",
+			os.Getenv("REGISTRATIONS_OPEN") != "true",
 		},
 		{
 			"Fetch All Projects",
