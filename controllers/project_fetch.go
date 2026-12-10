@@ -55,12 +55,25 @@ func newProject(dbProject *models.Project) Project {
 	}
 }
 
+// hasTag reports whether tags contains the given tag.
+// The comparison is case-insensitive and ignores surrounding whitespace.
+func hasTag(tags []string, tag string) bool {
+	for _, t := range tags {
+		if strings.EqualFold(strings.TrimSpace(t), tag) {
+			return true
+		}
+	}
+
+	return false
+}
+
 // FetchAllProjects godoc
 //
 //	@Summary		Fetches all Projects
 //	@Description	Fetches the public details for all the Projects
 //	@Accept			plain
 //	@Produce		json
+//	@Param			tag	query		string				false	"Only return projects that have this tag (case-insensitive)"
 //	@Success		200	{object}	[]Project	"Projects fetched successfully."
 //	@Failure		500	{object}	utils.HTTPMessage	"Error fetching projects from the database."
 //	@Router			/project/ [get]
@@ -83,10 +96,19 @@ func FetchAllProjects(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Optional filter: /project/?tag=<tag>
+	tagFilter := strings.TrimSpace(r.URL.Query().Get("tag"))
+
 	var response []Project = make([]Project, 0)
 
 	for _, project := range projects {
-		response = append(response, newProject(&project))
+		p := newProject(&project)
+
+		if tagFilter != "" && !hasTag(p.Tags, tagFilter) {
+			continue
+		}
+
+		response = append(response, p)
 	}
 
 	utils.RespondWithJson(r, w, response)
