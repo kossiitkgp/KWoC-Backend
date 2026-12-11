@@ -139,7 +139,7 @@ func FetchProjectDetails(w http.ResponseWriter, r *http.Request) {
 		First(&project)
 
 	if tx.Error != nil && tx.Error != gorm.ErrRecordNotFound {
-		utils.LogErrAndRespond(r, w, err, "Error fetching project from the database.", http.StatusInternalServerError)
+		utils.LogErrAndRespond(r, w, tx.Error, "Error fetching project from the database.", http.StatusInternalServerError)
 		return
 	} else if tx.Error == gorm.ErrRecordNotFound {
 		utils.LogWarnAndRespond(
