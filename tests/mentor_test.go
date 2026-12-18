@@ -335,6 +335,11 @@ func TestMentorDashboardOK(t *testing.T) {
 	_ = json.NewDecoder(res.Body).Decode(&resMentor)
 
 	expectStatusCodeToBe(t, res, http.StatusOK)
+	for _, project := range resMentor.Projects {
+		if len(project.Pulls) != 2 {
+			t.Fatalf("Expected 2 pulls for project %s, got %v", project.Name, project.Pulls)
+		}
+	}
 	if !reflect.DeepEqual(testMentor, resMentor) {
 		fmt.Printf("Expected mentor dashboard: %#v\n\n", testMentor)
 		fmt.Printf("Received mentor dashboard: %#v\n", resMentor)

@@ -58,8 +58,12 @@ func generateTestProjects(numProjects int, randomizeProjectStatus bool, defaultP
 				StatusRemark:  fmt.Sprintf("Status remark %d", rand.Int()),
 
 				// Stats
-				CommitCount:  uint(rand.Int()),
-				PullCount:    uint(rand.Int()),
+				CommitCount: uint(rand.Int()),
+				PullCount:   2,
+				Pulls: fmt.Sprintf(
+					"https://github.com/example/project-%d/pull/1,https://github.com/example/project-%d/pull/2",
+					i, i,
+				),
 				LinesAdded:   uint(rand.Int()),
 				LinesRemoved: uint(rand.Int()),
 			},
