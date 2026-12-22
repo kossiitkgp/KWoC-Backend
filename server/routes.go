@@ -188,6 +188,13 @@ func getRoutes(app *middleware.App) []Route {
 			false,
 		},
 		{
+			"Fetch Admin Stats",
+			"GET",
+			"/admin/stats/",
+			middleware.WithLogin(middleware.WrapApp(app, controllers.FetchAdminStats)),
+			false,
+		},
+		{
 			"Metrics",
 			"GET",
 			"/metrics",
