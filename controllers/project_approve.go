@@ -58,7 +58,9 @@ func ApproveProject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Write both the existing boolean and the #169 integer state.
 	project.ProjectStatus = true
+	project.ApprovalStatus = utils.ApprovalStatusApproved
 	saveTx := db.Save(&project)
 	if saveTx.Error != nil {
 		utils.LogErrAndRespond(r, w, saveTx.Error, "Error updating project status in the database.", http.StatusInternalServerError)
