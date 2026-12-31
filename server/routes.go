@@ -188,6 +188,13 @@ func getRoutes(app *middleware.App) []Route {
 			false,
 		},
 		{
+			"Share Student Page",
+			"GET",
+			"/share/{username}",
+			middleware.WrapApp(app, controllers.ShareStudentPage),
+			false,
+		},
+		{
 			"Metrics",
 			"GET",
 			"/metrics",
