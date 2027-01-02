@@ -17,6 +17,10 @@ type Project struct {
 	ProjectStatus bool   `gorm:"default:false;column:project_status"`
 	StatusRemark  string `gorm:"default:null;column:status_remark"`
 
+	// Approval state from #169: 0 = awaiting approval, 1 = approved.
+	// Written alongside project_status. Rejection (-1) is not implemented yet.
+	ApprovalStatus int `gorm:"default:0;column:approval_status"`
+
 	// for stats
 	LastPullTime int64 `gorm:"column:last_pull_time"`
 

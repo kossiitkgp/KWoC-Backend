@@ -38,6 +38,12 @@ func MigrateModels(db *gorm.DB) error {
 		return stats_mig_err
 	}
 
+	// Run after all tables exist. Safe to run on every startup (idempotent).
+	if backfill_err := BackfillApprovalStatus(db); backfill_err != nil {
+		log.Err(backfill_err).Msg("Approval status backfill error.")
+		return backfill_err
+	}
+
 	return nil
 }
 
